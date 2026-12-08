@@ -14,7 +14,14 @@ const LINE =
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
 const text = LINE + "\n";
-if ([...text].length > 200 || [...LINE].length < 1) {
-  throw new Error("entry must be 1..200 characters");
+// The gate allows 1..200 characters; the judge reads one line, so the
+// entry must not smuggle in a second line through the text itself.
+if (
+  [...text].length > 200 ||
+  [...LINE].length < 1 ||
+  LINE.includes("\n") ||
+  LINE.includes("\r")
+) {
+  throw new Error("entry must be 1..200 characters, a single line");
 }
 writeFileSync(join(outDir, "entry.txt"), text, "utf8");
